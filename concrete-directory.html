@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل مصانع الخرسانة الجاهزة والكسارات — نموذج تصميم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1b8354; --primary-dark:#14573a; --footer:#074D31; --primary-50:#ecf7f1; --primary-100:#d3eee0;
+  --text:#161616; --text-2:#1F2A37; --muted:#4D5761; --muted-2:#6C737F;
+  --border:#D2D6DB; --surface:#f9fafb; --light:#f3f4f6; --white:#fff;
+  --info-50:#EFF8FF; --warn:#B54708; --warn-50:#FFFAEB; --err:#B42318; --err-50:#FEF3F2; --gray-50:#F3F4F6;
+  --radius:12px; --font:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--surface);line-height:1.6;font-size:16px}
+a{color:var(--primary);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+
+.review{position:sticky;top:0;z-index:50;background:#0B1220;color:#fff;font-size:14px}
+.review .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:8px;flex-wrap:wrap}
+.review .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.review button{background:transparent;color:#cfd6df;border:1px solid #334155;border-radius:8px;padding:6px 12px;font-size:14px}
+.review button.on{background:#fff;color:#0B1220;border-color:#fff;font-weight:600}
+.review .tag{background:#B42318;padding:3px 10px;border-radius:99px;font-weight:600;font-size:13px}
+
+.govbar{background:var(--light);font-size:13px;color:var(--text-2)}
+.govbar .wrap{display:flex;gap:16px;align-items:center;padding-block:7px}
+.govbar .flag{width:22px;height:15px;border-radius:2px;background:#1b8354;display:inline-block;vertical-align:middle;margin-inline-end:6px}
+.govbar a{color:var(--primary);font-weight:500}
+header.site{background:#fff;border-bottom:1px solid var(--border)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo-ph{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--primary-dark)}
+.logo-ph .mark{width:48px;height:48px;border:2px dashed var(--primary);border-radius:10px;display:grid;place-items:center;font-size:10px;color:var(--primary);text-align:center;line-height:1.2}
+nav.main{display:flex;gap:26px;font-weight:500}
+nav.main a{color:var(--text-2)} nav.main a.cur{color:var(--primary);font-weight:600}
+.hdr-tools{display:flex;gap:18px;align-items:center;font-size:15px;color:var(--text-2)}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:20px}
+
+.crumbs{font-size:14px;color:var(--muted-2);padding-top:22px}
+.crumbs a{color:var(--muted)} .crumbs span{margin:0 6px}
+.hero{padding:14px 0 22px}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:4px 0 8px;line-height:1.3}
+.hero p{margin:0;color:var(--muted);max-width:780px;font-size:17px}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)}
+.hero .meta b{color:var(--text-2)}
+.demo{display:flex;gap:10px;align-items:center;background:var(--err-50);color:var(--err);border:1px solid #FECDCA;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;margin-bottom:18px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:28px;color:var(--primary-dark);line-height:1.2}
+.stat span{font-size:14px;color:var(--muted)}
+
+.searchcard{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sbox{display:flex;gap:10px}
+.sbox .inp{flex:1;position:relative}
+.sbox input{width:100%;height:52px;border:1px solid var(--border);border-radius:10px;padding:0 46px 0 14px;font:inherit;font-size:16px}
+.sbox input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-100);border-color:var(--primary)}
+.sbox .ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted-2)}
+.btn{height:44px;border-radius:10px;padding:0 20px;border:1px solid var(--primary);background:var(--primary);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{background:var(--primary-dark)}
+.btn.lg{height:52px;padding:0 28px}
+.btn.ghost{background:#fff;color:var(--primary)} .btn.ghost:hover{background:var(--primary-50)}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.fld label{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+select,textarea,.fld input{width:100%;height:44px;border:1px solid var(--border);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:var(--text)}
+textarea{height:110px;padding:10px 12px;resize:vertical}
+
+.cols{display:grid;grid-template-columns:1fr 300px;gap:24px;margin:24px 0 48px;align-items:start}
+.resbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:15px;color:var(--muted)}
+.resbar b{color:var(--text)}
+.list{display:grid;gap:12px}
+.item{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:10px 16px;cursor:pointer;transition:.15s}
+.item:hover{border-color:var(--primary);box-shadow:0 4px 14px rgba(27,131,84,.10)}
+.item h3{margin:0;font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .sub{font-size:14px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
+.item .badges{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.item .go{align-self:center;color:var(--primary);font-weight:600;font-size:14px;white-space:nowrap}
+.hypo{font-size:11px;font-weight:600;color:var(--muted-2);border:1px solid var(--border);border-radius:99px;padding:0 8px;background:var(--surface)}
+.typeic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--primary-50);color:var(--primary-dark);font-size:18px;flex:none}
+.empty{background:#fff;border:1px dashed var(--border);border-radius:12px;padding:36px;text-align:center;color:var(--muted)}
+
+.b{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;border:1px solid transparent;line-height:1.6;white-space:nowrap}
+.b::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b.ok{background:var(--primary-50);color:var(--primary-dark);border-color:var(--primary-100)}
+.b.info{background:var(--info-50);color:#175CD3;border-color:#B2DDFF}
+.b.warn{background:var(--warn-50);color:var(--warn);border-color:#FEDF89}
+.b.err{background:var(--err-50);color:var(--err);border-color:#FECDCA}
+.b.gray{background:var(--gray-50);color:var(--muted);border-color:var(--border)}
+
+aside .panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+aside h4{margin:0 0 10px;font-size:16px}
+.legend{display:grid;gap:12px;font-size:14px;color:var(--muted)}
+.legend .b{margin-bottom:3px}
+.note{font-size:13px;color:var(--muted-2);margin:8px 0 0}
+.pager{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.pager button{min-width:38px;height:38px;border:1px solid var(--border);background:#fff;border-radius:8px;font-weight:600;color:var(--text-2)}
+.pager button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pager button:disabled{opacity:.4;cursor:default}
+
+.dhead{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.dhead h2{margin:0 0 4px;font-size:clamp(1.4rem,2.6vw,1.9rem);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dhead .sub{color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.dactions{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;margin:20px 0 48px;align-items:start}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.card h3{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:10px}
+.card h3 .n{width:28px;height:28px;border-radius:50%;background:var(--primary-50);color:var(--primary-dark);display:grid;place-items:center;font-size:14px}
+.st{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--light)}
+.st:first-of-type{border-top:0;padding-top:0}
+.st .k{font-weight:600;color:var(--text-2);font-size:15px}
+.st .v p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--surface);text-align:right;font-weight:600;color:var(--text-2);padding:10px 12px;border-bottom:1px solid var(--border);font-size:14px;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--light);vertical-align:top}
+td small{color:var(--muted-2);display:block;margin-top:3px;font-size:12.5px}
+.map{height:200px;border-radius:10px;background:linear-gradient(0deg,rgba(27,131,84,.06),rgba(27,131,84,.06)),repeating-linear-gradient(45deg,#eef2f0 0 14px,#f6f8f7 14px 28px);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);font-size:14px;position:relative}
+.map .pin{width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--primary);transform:rotate(-45deg);position:absolute;top:42%;right:48%}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px;margin-top:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500}
+.verify{background:var(--primary-50);border:1px solid var(--primary-100);border-radius:12px;padding:16px;font-size:14px;color:var(--primary-dark)}
+.verify.stale{background:var(--warn-50);border-color:#FEDF89;color:#7A2E0E}
+.verify b{display:block;font-size:16px;margin-bottom:2px}
+.disclaimer{background:var(--warn-50);border:1px solid #FEDF89;color:#7A2E0E;border-radius:12px;padding:14px 16px;font-size:14px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 22px 14px 0;font-size:14px;color:var(--muted)}
+.timeline li::before{content:"";position:absolute;right:4px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.timeline li::after{content:"";position:absolute;right:8.5px;top:20px;bottom:0;width:1px;background:var(--border)}
+.timeline li:last-child::after{display:none}
+.timeline b{color:var(--text-2)}
+
+.formwrap{max-width:760px;margin:20px auto 48px}
+.steps{display:flex;gap:8px;margin-bottom:18px}
+.steps div{flex:1;height:6px;border-radius:99px;background:var(--light)} .steps div.on{background:var(--primary)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.frow.one{grid-template-columns:1fr}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.radio label{border:1px solid var(--border);border-radius:10px;padding:10px 16px;display:flex;gap:8px;align-items:center;font-weight:500;cursor:pointer;background:#fff}
+.upload{border:1.5px dashed var(--border);border-radius:12px;padding:20px;text-align:center;color:var(--muted);font-size:14px;background:var(--surface)}
+.success{display:none;text-align:center;padding:30px}
+.success .ic{width:64px;height:64px;border-radius:50%;background:var(--primary-50);color:var(--primary);display:grid;place-items:center;margin:0 auto 10px;font-size:30px}
+
+/* database view */
+.dbtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.dbtabs button{border:1px solid var(--border);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--text-2);font-size:14px}
+.dbtabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.dbtabs button span{opacity:.75;font-weight:500;margin-inline-start:4px}
+.tblwrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:560px}
+.tblwrap table{font-size:14px}
+.tblwrap th{position:sticky;top:0;z-index:1}
+.tblwrap td{white-space:nowrap}
+.schema{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+.ent{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:13px}
+.ent h5{margin:0;background:var(--footer);color:#fff;padding:8px 12px;font-size:14px}
+.ent ul{list-style:none;margin:0;padding:8px 12px}
+.ent li{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dashed var(--light);color:var(--text-2)}
+.ent li em{font-style:normal;color:var(--muted-2);font-size:12px;direction:ltr}
+.ent li.pk{font-weight:700}
+.ent li.fk{color:#175CD3}
+.dbnote{font-size:14px;color:var(--muted);margin:0 0 14px}
+
+footer.site{background:var(--footer);color:#dfeee6;font-size:14px}
+footer.site .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:40px 24px}
+footer.site h5{color:#fff;font-size:15px;margin:0 0 10px}
+footer.site a{color:#dfeee6;display:block;margin-bottom:6px}
+footer.site .bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#b9d6c6}
+
+.phone-stage{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;padding:30px 0 60px}
+.phone{width:390px;height:800px;border:10px solid #0B1220;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.phone iframe{width:100%;height:100%;border:0}
+.phone-cap{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+.view{display:none}.view.on{display:block}
+.grid2>*,.cols>*{min-width:0}
+
+@media (max-width:980px){
+  nav.main,.hdr-tools .t{display:none}.burger{display:block}
+  .cols,.grid2{grid-template-columns:1fr}
+  aside{order:-1}
+  .filters,.stats{grid-template-columns:1fr 1fr}
+  .schema{grid-template-columns:1fr 1fr}
+  footer.site .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .sbox{flex-direction:column}.sbox .btn{width:100%}
+  .filters{grid-template-columns:1fr 1fr}
+  .st{grid-template-columns:1fr;gap:4px}
+  .frow{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}.item .go{display:none}
+  .govbar .hide-m{display:none}
+  footer.site .wrap,.schema{grid-template-columns:1fr}
+  .dactions{width:100%}.dactions .btn{flex:1}
+  aside .legend-panel{display:none}
+  .stat b{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="review" id="reviewBar">
+  <div class="wrap">
+    <div class="tabs">
+      <button data-v="search" class="on">1. صفحة البحث</button>
+      <button data-v="detail">2. بطاقة المنشأة</button>
+      <button data-v="form">3. استفسار / طلب تصحيح</button>
+      <button data-v="mobile">4. عرض الجوال</button>
+      <button data-v="db">5. قاعدة البيانات</button>
+    </div>
+    <span class="tag">نموذج تصميم — بيانات افتراضية</span>
+  </div>
+</div>
+
+<div class="govbar"><div class="wrap">
+  <span><i class="flag"></i>موقع حكومي مسجل لدى هيئة الحكومة الرقمية <a href="#">كيف تتحقق ▾</a></span>
+  <span class="hide-m">حائل</span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <div class="logo-ph"><div class="mark">شعار<br>الأمانة</div><span>أمانة منطقة حائل</span></div>
+  <nav class="main"><a href="#">عن الأمانة</a><a href="#">المركز الإعلامي</a><a href="#" class="cur">الخدمات الإلكترونية</a><a href="#">المشاركة</a><a href="#">تواصل معنا</a></nav>
+  <div class="hdr-tools"><span class="t">⌕ البحث</span><span class="t">العربية</span><span>تسجيل الدخول</span><button class="burger" aria-label="القائمة">☰</button></div>
+</div></header>
+
+<!-- ============ SEARCH ============ -->
+<main class="view on" id="v-search"><div class="wrap">
+  <div class="crumbs"><a href="#">الرئيسية</a><span>›</span><a href="#">الخدمات الإلكترونية</a><span>›</span>دليل مصانع الخرسانة الجاهزة والكسارات</div>
+  <section class="hero">
+    <h1>دليل مصانع الخرسانة الجاهزة والكسارات</h1>
+    <p>ابحث عن مصانع الخرسانة الجاهزة والكسارات في منطقة حائل، واطّلع على حالة الترخيص والاعتماد الفني ونطاقه كما تعتمدها الجهة المختصة.</p>
+    <div class="meta"><span>آخر تحديث للدليل: <b>12 نوفمبر 2026</b></span><span>الجهة المسؤولة: <b>الإدارة المختصة بأمانة منطقة حائل</b></span><span>الخدمة: <b>مجانية، دون تسجيل دخول</b></span></div>
+  </section>
+  <div class="demo">⚠ أسماء المنشآت والاعتمادات في هذا النموذج افتراضية لأغراض التصميم، ولا تمثل أي منشأة أو اعتماد حقيقي.</div>
+  <div class="stats" id="stats"></div>
+
+  <section class="searchcard" aria-label="البحث">
+    <div class="sbox">
+      <div class="inp"><span class="ico">⌕</span><input id="q" type="search" placeholder="ابحث باسم المصنع أو الكسارة…" aria-label="اسم المنشأة"></div>
+      <button class="btn lg" id="doSearch">بحث</button>
+    </div>
+    <div class="filters">
+      <div class="fld"><label for="fGov">المحافظة</label><select id="fGov"><option value="">الكل</option></select></div>
+      <div class="fld"><label for="fAct">النشاط</label><select id="fAct"><option value="">الكل</option><option value="rmc">مصنع خرسانة جاهزة</option><option value="cr">كسارة</option></select></div>
+      <div class="fld"><label for="fLic">حالة ترخيص المنشأة</label><select id="fLic"><option value="">الكل</option><option value="ok">ساري</option><option value="err">منتهي</option><option value="gray">قيد التحقق</option></select></div>
+      <div class="fld"><label for="fTech">الاعتماد الفني</label><select id="fTech"><option value="">الكل</option><option value="yes">لديها منتج معتمد فنيًا</option><option value="no">لا يوجد منتج معتمد</option></select></div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <div class="resbar"><span><b id="count">0</b> نتيجة  ·  الترتيب أبجدي (محايد)</span><button class="btn ghost" id="reset" style="height:36px;font-size:14px">مسح التصفية</button></div>
+      <div class="list" id="list"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+    <aside>
+      <div class="panel legend-panel">
+        <h4>كيف تقرأ الحالات</h4>
+        <div class="legend">
+          <div><span class="b ok">ترخيص ساري</span><br>المنشأة مرخّصة لمزاولة النشاط. لا يعني أن كل منتجاتها معتمدة فنيًا.</div>
+          <div><span class="b info">اعتماد فني لمنتج</span><br>منتج محدد معتمد فنيًا، ونطاق الاعتماد مكتوب في بطاقة المنشأة.</div>
+          <div><span class="b gray">قيد التحقق</span><br>بيانات لم تؤكدها الجهة المختصة بعد.</div>
+        </div>
+        <p class="note">إتاحة أي حالة للاستخدام في البناء الخاص تتوقف على ما تؤكده الإدارة المختصة ونطاق الاعتماد الموثّق.</p>
+      </div>
+      <div class="panel">
+        <h4>هل لديك ملاحظة على بيانات منشأة؟</h4>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--muted)">أرسل استفسارًا أو طلب تصحيح، ويُحال إلى الجهة المختصة.</p>
+        <button class="btn ghost" style="width:100%" data-go="form">طلب تصحيح بيانات</button>
+      </div>
+    </aside>
+  </div>
+</div></main>
+
+<!-- ============ DETAIL ============ -->
+<main class="view" id="v-detail"><div class="wrap">
+  <div class="crumbs"><a href="#">الرئيسية</a><span>›</span><a href="#">الخدمات الإلكترونية</a><span>›</span><a href="#" data-go="search">دليل مصانع الخرسانة الجاهزة والكسارات</a><span>›</span><span id="dCrumb"></span></div>
+  <div style="height:16px"></div>
+  <div class="dhead">
+    <div>
+      <h2><span id="dName"></span><span class="hypo">بيانات افتراضية</span></h2>
+      <div class="sub"><span id="dAct"></span><span id="dGov"></span><span id="dId"></span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" id="dBadges"></div>
+    </div>
+    <div class="dactions">
+      <button class="btn ghost" data-go="form">استفسار</button>
+      <button class="btn" data-go="form">طلب تصحيح البيانات</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <section>
+      <div class="card">
+        <h3><span class="n">1</span>حالة المنشأة</h3>
+        <div class="st"><div class="k">ترخيص المنشأة</div><div class="v" id="sLic"></div></div>
+        <div class="st"><div class="k">حالة البيانات</div><div class="v" id="sData"></div></div>
+      </div>
+      <div class="card">
+        <h3><span class="n">2</span>المنتجات والاعتماد الفني</h3>
+        <div style="overflow-x:auto"><table><thead><tr><th>المنتج</th><th>الاعتماد الفني</th><th>نطاق الاعتماد</th><th>سريان حتى</th></tr></thead><tbody id="dProducts"></tbody></table></div>
+        <p class="note">ما لا يظهر في نطاق الاعتماد لا يُعد معتمدًا فنيًا.</p>
+      </div>
+      <div class="disclaimer"><b>تنبيه:</b> تُعرض البيانات كما اعتمدتها الجهة المختصة للنشر في تاريخ آخر تحقق. إتاحة أي حالة للاستخدام في البناء الخاص تتوقف على ما تؤكده الإدارة المختصة ونطاق الاعتماد الموثّق. الدليل لا يمثل توصية بمنشأة على أخرى.</div>
+    </section>
+    <aside>
+      <div class="card">
+        <h3>الموقع</h3>
+        <div class="map"><span class="pin"></span><span style="position:absolute;bottom:10px">خريطة توضيحية</span></div>
+        <dl class="kv"><dt>المحافظة</dt><dd id="kGov"></dd><dt>الموقع</dt><dd id="kArea"></dd><dt>رقم الرخصة</dt><dd id="kLic"></dd></dl>
+      </div>
+      <div class="verify" id="dVerify"></div>
+      <div class="card" style="margin-top:20px">
+        <h3>سجل التحقق</h3>
+        <ul class="timeline" id="dLog"></ul>
+      </div>
+    </aside>
+  </div>
+</div></main>
+
+<!-- ============ FORM ============ -->
+<main class="view" id="v-form"><div class="wrap">
+  <div class="crumbs"><a href="#">الرئيسية</a><span>›</span><a href="#" data-go="search">دليل مصانع الخرسانة الجاهزة والكسارات</a><span>›</span>استفسار أو طلب تصحيح</div>
+  <div class="formwrap">
+    <div class="card" id="formCard">
+      <div class="steps"><div class="on"></div><div class="on"></div><div></div></div>
+      <h2 style="margin:0 0 4px">استفسار أو طلب تصحيح بيانات</h2>
+      <p style="margin:0 0 18px;color:var(--muted)">يُحال طلبك إلى الجهة المختصة، وتصلك الإفادة على رقم الجوال المسجل.</p>
+      <div class="frow one"><div class="fld"><label>نوع الطلب</label>
+        <div class="radio"><label><input type="radio" name="t" checked><span>طلب تصحيح بيانات</span></label><label><input type="radio" name="t"><span>استفسار</span></label></div></div></div>
+      <div class="frow">
+        <div class="fld"><label>المنشأة</label><select id="formFac"></select></div>
+        <div class="fld"><label>البيان المطلوب تصحيحه</label><select><option>حالة الترخيص</option><option>الاعتماد الفني أو نطاقه</option><option>المنتجات</option><option>الموقع</option><option>أخرى</option></select></div>
+      </div>
+      <div class="frow one"><div class="fld"><label>التفاصيل</label><textarea placeholder="اذكر البيان الحالي والتصحيح المقترح…"></textarea></div></div>
+      <div class="frow one"><div class="upload">⇪ إرفاق مستند داعم (اختياري) — PDF أو صورة، حتى 5 ميجابايت</div></div>
+      <div class="frow">
+        <div class="fld"><label>صفة مقدم الطلب</label><select><option>مستفيد</option><option>ممثل المنشأة</option><option>جهة حكومية</option></select></div>
+        <div class="fld"><label>رقم الجوال</label><input type="tel" placeholder="05xxxxxxxx"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn lg" id="submit">إرسال الطلب</button>
+        <button class="btn ghost lg" data-go="detail">رجوع</button>
+      </div>
+    </div>
+    <div class="card success" id="success">
+      <div class="ic">✓</div>
+      <h2 style="margin:0 0 6px">تم استلام طلبك</h2>
+      <p style="color:var(--muted);margin:0 0 6px">رقم الطلب: <b>CR-2026-0119</b></p>
+      <p style="color:var(--muted);margin:0 0 18px">يُحال الطلب للجهة المختصة، وتُحدد مدة الإفادة المعتمدة قبل الإطلاق.</p>
+      <button class="btn" data-go="search">العودة إلى الدليل</button>
+    </div>
+  </div>
+</div></main>
+
+<!-- ============ MOBILE ============ -->
+<main class="view" id="v-mobile"><div class="wrap">
+  <div class="phone-stage">
+    <div><div class="phone"><iframe id="m1" title="الجوال: البحث"></iframe></div><div class="phone-cap">البحث والنتائج</div></div>
+    <div><div class="phone"><iframe id="m2" title="الجوال: بطاقة المنشأة"></iframe></div><div class="phone-cap">بطاقة المنشأة</div></div>
+  </div>
+</div></main>
+
+<!-- ============ DATABASE ============ -->
+<main class="view" id="v-db"><div class="wrap" style="padding-bottom:48px">
+  <div class="crumbs">نموذج داخلي — لا يظهر للمواطن</div>
+  <section class="hero" style="padding-bottom:12px">
+    <h1>قاعدة البيانات الافتراضية للسجل الموحد</h1>
+    <p>هيكل مقترح للسجل الذي يديره مكتب إدارة المشاريع وتغذيه الإدارات والبلديات، ومنه تُسحب البيانات المعتمدة للنشر في الدليل. جميع السجلات افتراضية.</p>
+  </section>
+  <div class="schema" id="schema"></div>
+  <div class="dbtabs" id="dbtabs"></div>
+  <p class="dbnote" id="dbnote"></p>
+  <div class="tblwrap"><table id="dbtable"></table></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div><h5>ملخص حول</h5><a href="#">أمانة منطقة حائل</a><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a></div>
+  <div><h5>روابط مهمة</h5><a href="#">وزارة البلديات والإسكان</a><a href="#">هيئة الحكومة الرقمية</a><a href="#">منصة بلدي</a></div>
+  <div><h5>الاتصال والدعم</h5><a href="#">تواصل معنا</a><a href="#">خدمة العملاء</a><a href="#">الأسئلة الأكثر شيوعًا</a></div>
+  <div><h5>عن هذه الخدمة</h5><a href="#">مصادر البيانات وآلية التحديث</a><a href="#">كيف تقرأ الحالات</a><a href="#">طلب تصحيح بيانات</a></div>
+  <div class="bottom"><span>جميع الحقوق محفوظة لأمانة منطقة حائل © 2026</span><span>نموذج تصميم مقترح — مكتب إدارة المشاريع</span></div>
+</div></footer>
+
+<script>
+/* ======================= HYPOTHETICAL DATABASE ======================= */
+const TODAY = new Date("2026-11-17");
+const GOVS = ["حائل","بقعاء","الشنان","موقق","سميراء","السليمي","الغزالة","الشملي","الحائط"];
+const OWNERS = {"حائل":"وكالة الخدمات - الإدارة الفنية","بقعاء":"بلدية بقعاء","الشنان":"بلدية الشنان","موقق":"بلدية موقق","سميراء":"بلدية سميراء","السليمي":"بلدية السليمي","الغزالة":"بلدية الغزالة","الشملي":"بلدية الشملي","الحائط":"بلدية الحائط"};
+
+// id, name, type, gov, area, licStatus, licExpiry, lastVerified, dataStatus
+const FACILITIES = [
+ ["F-001","مصنع صخرة الشمال للخرسانة الجاهزة","rmc","حائل","المدينة الصناعية الثانية","ok","2027-08-14","2026-11-10","ok"],
+ ["F-002","مصنع الأفق الأخضر للخرسانة","rmc","حائل","طريق حائل – القصيم","ok","2027-03-02","2026-11-04","ok"],
+ ["F-003","مصنع متانة البناء للخرسانة الجاهزة","rmc","حائل","المدينة الصناعية الأولى","ok","2027-01-20","2026-10-28","ok"],
+ ["F-004","مصنع ركائز النفود للخرسانة","rmc","بقعاء","المنطقة الحرفية – طريق بقعاء","gray","—","2026-11-12","gray"],
+ ["F-005","مصنع قمم سلمى للخرسانة الجاهزة","rmc","الشنان","طريق الشنان الدائري","ok","2027-05-11","2026-10-21","ok"],
+ ["F-006","مصنع جسور المدى للخرسانة","rmc","موقق","المخطط الصناعي – موقق","ok","2026-12-30","2026-07-15","ok"],
+ ["F-007","مصنع دعائم الشمال للخرسانة","rmc","سميراء","طريق سميراء – حائل","err","2026-09-01","2026-11-02","ok"],
+ ["F-008","مصنع صلابة الوادي للخرسانة الجاهزة","rmc","الغزالة","المنطقة الصناعية – الغزالة","ok","2027-06-25","2026-11-08","ok"],
+ ["F-009","مصنع أساس المستقبل للخرسانة","rmc","الحائط","طريق الحائط العام","ok","2027-02-18","2026-10-30","gray"],
+ ["F-010","مصنع بنيان الصحراء للخرسانة","rmc","السليمي","مخطط الخدمات – السليمي","gray","—","2026-11-11","gray"],
+ ["F-011","مصنع ثبات للخرسانة الجاهزة","rmc","الشملي","المنطقة الحرفية – الشملي","ok","2027-04-07","2026-11-01","ok"],
+ ["F-012","مصنع منارة الإعمار للخرسانة","rmc","حائل","طريق المطار","ok","2027-09-30","2026-11-09","ok"],
+ ["F-013","مصنع سنام للخرسانة الجاهزة","rmc","حائل","المدينة الصناعية الثانية","ok","2027-07-12","2026-06-20","ok"],
+ ["F-014","مصنع رواسخ للخرسانة","rmc","بقعاء","طريق بقعاء – تربة","err","2026-10-15","2026-10-25","ok"],
+ ["F-015","كسارة جبل الرمح للركام","cr","الغزالة","شمال الغزالة – موقع محجر معتمد","ok","2027-03-19","2026-11-06","ok"],
+ ["F-016","كسارة حجر الشمال","cr","حائل","طريق حائل – المدينة المنورة","ok","2027-01-08","2026-11-03","ok"],
+ ["F-017","كسارة الصفوان للركام","cr","موقق","غرب موقق","ok","2027-05-29","2026-10-18","ok"],
+ ["F-018","كسارة الوادي الأحمر","cr","الشنان","جنوب الشنان","gray","—","2026-11-12","gray"],
+ ["F-019","كسارة صخور النفود","cr","بقعاء","شرق بقعاء","ok","2027-08-03","2026-10-27","ok"],
+ ["F-020","كسارة البازلت الحديثة","cr","الحائط","طريق الحائط – الحليفة","ok","2027-02-26","2026-07-02","ok"],
+ ["F-021","كسارة رمال سميراء","cr","سميراء","شمال سميراء","err","2026-08-20","2026-10-29","ok"],
+ ["F-022","كسارة قلعة الحجر","cr","السليمي","طريق السليمي العام","ok","2027-06-14","2026-11-05","ok"],
+ ["F-023","كسارة التلال الشرقية","cr","الشملي","شرق الشملي","ok","2027-04-22","2026-10-31","gray"],
+ ["F-024","كسارة الركام المتين","cr","حائل","جنوب حائل – منطقة المحاجر","ok","2027-10-05","2026-11-07","ok"],
+].map(r=>({id:r[0],name:r[1],type:r[2],gov:r[3],area:r[4],lic:r[5],licExp:r[6],verified:r[7],data:r[8],licNo:"4401"+r[0].slice(2)+"7"+(r[0].charCodeAt(4)%9)+"2"}));
+
+// products: facilityId -> "product|status|scope|expiry" ; status: ok | pend | no | exp
+const P = {
+ "F-001":["خرسانة جاهزة C25|ok|C25 للعناصر غير الإنشائية والأرضيات|2027-06-30","خرسانة جاهزة C30|ok|C30 للعناصر الإنشائية (قواعد، أعمدة، أسقف)|2027-06-30","خرسانة جاهزة C35|pend|—|—","خرسانة مقاومة للأملاح SRC|no|خارج نطاق الاعتماد|—"],
+ "F-002":["خرسانة جاهزة C25|ok|C25 للعناصر غير الإنشائية|2027-02-28","خرسانة جاهزة C30|ok|C30 للعناصر الإنشائية|2027-02-28","خرسانة جاهزة C40|no|خارج نطاق الاعتماد|—"],
+ "F-003":["خرسانة جاهزة C30|ok|C30 للعناصر الإنشائية|2027-01-15","خرسانة جاهزة C35|ok|C35 للعناصر الإنشائية والخزانات|2027-01-15"],
+ "F-004":["خرسانة جاهزة C25|pend|—|—","خرسانة جاهزة C30|pend|—|—"],
+ "F-005":["خرسانة جاهزة C25|ok|C25 للعناصر غير الإنشائية|2027-04-30","خرسانة جاهزة C30|pend|—|—"],
+ "F-006":["خرسانة جاهزة C30|exp|انتهى سريان الاعتماد|2026-10-01","خرسانة جاهزة C25|ok|C25 للعناصر غير الإنشائية|2027-03-31"],
+ "F-007":["خرسانة جاهزة C25|no|—|—"],
+ "F-008":["خرسانة جاهزة C30|ok|C30 للعناصر الإنشائية|2027-05-31","خرسانة جاهزة C35|ok|C35 للعناصر الإنشائية|2027-05-31","خرسانة مقاومة للأملاح SRC|ok|SRC C35 للأساسات في التربة الملحية|2027-05-31"],
+ "F-009":["خرسانة جاهزة C25|ok|C25 للعناصر غير الإنشائية|2027-01-31","خرسانة جاهزة C30|pend|—|—"],
+ "F-010":["خرسانة جاهزة C25|pend|—|—"],
+ "F-011":["خرسانة جاهزة C30|ok|C30 للعناصر الإنشائية|2027-03-31"],
+ "F-012":["خرسانة جاهزة C30|ok|C30 للعناصر الإنشائية|2027-08-31","خرسانة جاهزة C40|ok|C40 للعناصر الإنشائية عالية التحميل|2027-08-31","خرسانة مقاومة للأملاح SRC|pend|—|—"],
+ "F-013":["خرسانة جاهزة C25|ok|C25 للعناصر غير الإنشائية|2027-06-30","خرسانة جاهزة C30|ok|C30 للعناصر الإنشائية|2027-06-30"],
+ "F-014":["خرسانة جاهزة C30|exp|انتهى سريان الاعتماد|2026-09-30"],
+ "F-015":["ركام خشن مقاس 3/4|ok|ركام خشن 3/4 للخرسانة|2027-02-28","ركام مقاس 3/8|ok|ركام 3/8 للخرسانة|2027-02-28","طبقة أساس (بيس كورس)|ok|طبقة أساس للطرق الداخلية|2027-02-28"],
+ "F-016":["ركام خشن مقاس 3/4|ok|ركام خشن 3/4 للخرسانة|2026-12-31","رمل مكسر|no|خارج نطاق الاعتماد|—"],
+ "F-017":["طبقة أساس (بيس كورس)|ok|طبقة أساس للطرق|2027-04-30","ركام مدرّج للخلطات الإسفلتية|pend|—|—"],
+ "F-018":["ركام خشن مقاس 3/4|pend|—|—"],
+ "F-019":["ركام خشن مقاس 3/4|ok|ركام خشن 3/4 للخرسانة|2027-07-31","رمل مكسر|ok|رمل مكسر للخرسانة واللياسة|2027-07-31"],
+ "F-020":["ركام مدرّج للخلطات الإسفلتية|ok|ركام بازلتي للطبقة السطحية|2027-01-31","ركام خشن مقاس 3/4|pend|—|—"],
+ "F-021":["رمل مكسر|exp|انتهى سريان الاعتماد|2026-08-31"],
+ "F-022":["ركام مقاس 3/8|ok|ركام 3/8 للخرسانة|2027-05-31","طبقة أساس (بيس كورس)|no|خارج نطاق الاعتماد|—"],
+ "F-023":["ركام خشن مقاس 3/4|ok|ركام خشن 3/4 للخرسانة|2027-03-31"],
+ "F-024":["ركام خشن مقاس 3/4|ok|ركام خشن 3/4 للخرسانة|2027-09-30","ركام مقاس 3/8|ok|ركام 3/8 للخرسانة|2027-09-30","طبقة أساس (بيس كورس)|ok|طبقة أساس للطرق|2027-09-30"],
+};
+let pc=0;
+const PRODUCTS = Object.entries(P).flatMap(([fid,arr])=>arr.map(s=>{const [name,status,scope,exp]=s.split("|");pc++;return {pid:"P-"+String(pc).padStart(3,"0"),fid,name,status,scope,exp,cert:status==="ok"||status==="exp"?"TA-"+fid.slice(2)+"-"+String(pc).padStart(3,"0"):"—"}}));
+
+
+// verification log (generated)
+const LOG=[]; let lc=0;
+FACILITIES.forEach(f=>{
+  const by=OWNERS[f.gov];
+  const v=new Date(f.verified);
+  const d1=new Date(v); d1.setDate(d1.getDate()-38);
+  const d0=new Date(v); d0.setDate(d0.getDate()-52);
+  LOG.push({id:"V-"+String(++lc).padStart(3,"0"),fid:f.id,date:d0.toISOString().slice(0,10),action:"استلام السجل من الجهة",by,result:"مكتمل"});
+  LOG.push({id:"V-"+String(++lc).padStart(3,"0"),fid:f.id,date:d1.toISOString().slice(0,10),action:"مطابقة بيانات الترخيص",by:"مكتب إدارة المشاريع",result:f.lic==="gray"?"بانتظار إفادة الجهة":"مطابق"});
+  LOG.push({id:"V-"+String(++lc).padStart(3,"0"),fid:f.id,date:f.verified,action:"تأكيد الحالة الفنية والنطاق",by,result:f.data==="ok"?"معتمد للنشر":"جزئي – بعض البيانات قيد التحقق"});
+});
+
+const REQUESTS = [
+ ["CR-2026-0104","F-004","تصحيح بيانات","حالة الترخيص","2026-11-02","محال للجهة المختصة","بلدية بقعاء"],
+ ["CR-2026-0107","F-006","تصحيح بيانات","الاعتماد الفني أو نطاقه","2026-11-04","معالج","بلدية موقق"],
+ ["CR-2026-0110","F-016","استفسار","المنتجات","2026-11-06","معالج","وكالة الخدمات - الإدارة الفنية"],
+ ["CR-2026-0113","F-021","تصحيح بيانات","حالة الترخيص","2026-11-09","قيد المراجعة","بلدية سميراء"],
+ ["CR-2026-0116","F-012","استفسار","الموقع","2026-11-12","جديد","—"],
+].map(r=>({id:r[0],fid:r[1],type:r[2],field:r[3],date:r[4],status:r[5],to:r[6]}));
+
+/* ======================= UI ======================= */
+const $=s=>document.querySelector(s);
+const fmt=d=>{if(!d||d==="—")return "—";const m=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];const x=new Date(d);return x.getDate()+" "+m[x.getMonth()]+" "+x.getFullYear()};
+const daysSince=d=>Math.round((TODAY-new Date(d))/864e5);
+const LIC={ok:["ok","ترخيص ساري"],err:["err","ترخيص منتهي"],gray:["gray","الترخيص قيد التحقق"]};
+const PST={ok:["info","معتمد"],pend:["gray","قيد التحقق"],no:["err","غير معتمد"],exp:["warn","انتهى الاعتماد"]};
+const TYPE={rmc:"مصنع خرسانة جاهزة",cr:"كسارة"};
+const prodOf=id=>PRODUCTS.filter(p=>p.fid===id);
+const techCount=id=>prodOf(id).filter(p=>p.status==="ok").length;
+const sorted=[...FACILITIES].sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+const fGov=$("#fGov"); GOVS.forEach(g=>fGov.insertAdjacentHTML("beforeend",`<option>${g}</option>`));
+$("#formFac").innerHTML=sorted.map(f=>`<option value="${f.id}">${f.name}</option>`).join("");
+
+$("#stats").innerHTML=[
+ [FACILITIES.length,"منشأة في الدليل"],
+ [FACILITIES.filter(f=>f.lic==="ok").length,"بترخيص ساري"],
+ [FACILITIES.filter(f=>techCount(f.id)>0).length,"لديها منتج معتمد فنيًا"],
+ [FACILITIES.filter(f=>f.data==="gray"||f.lic==="gray").length,"بيانات قيد التحقق"],
+].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+
+function badges(f){
+  let h=`<span class="b ${LIC[f.lic][0]}">${LIC[f.lic][1]}</span>`;
+  const t=techCount(f.id);
+  if(t) h+=`<span class="b info">اعتماد فني: ${t} ${t>2?"منتجات":t===2?"منتجان":"منتج"}</span>`;
+  if(f.data==="gray") h+=`<span class="b gray">بيانات قيد التحقق</span>`;
+  return h;
+}
+let page=1; const PER=6;
+function render(){
+  const q=$("#q").value.trim(), g=fGov.value, a=$("#fAct").value, l=$("#fLic").value, t=$("#fTech").value;
+  const r=sorted.filter(f=>(!q||f.name.includes(q))&&(!g||f.gov===g)&&(!a||f.type===a)&&(!l||f.lic===l)&&(!t||(t==="yes"?techCount(f.id)>0:techCount(f.id)===0)));
+  const pages=Math.max(1,Math.ceil(r.length/PER)); if(page>pages)page=pages;
+  $("#count").textContent=r.length;
+  $("#list").innerHTML=r.length?r.slice((page-1)*PER,page*PER).map(f=>`
+    <article class="item" data-id="${f.id}" tabindex="0">
+      <div style="display:flex;gap:12px">
+        <div class="typeic">${f.type==="rmc"?"▥":"⛰"}</div>
+        <div><h3>${f.name}</h3><div class="sub"><span>${TYPE[f.type]}</span><span>محافظة ${f.gov}</span><span>آخر تحقق: ${fmt(f.verified)}</span></div></div>
+      </div>
+      <span class="go">عرض البطاقة ‹</span>
+      <div class="badges">${badges(f)}</div>
+    </article>`).join(""):`<div class="empty">لا توجد نتائج مطابقة. جرّب تغيير كلمة البحث أو التصفية.</div>`;
+  let ph=`<button ${page===1?"disabled":""} data-p="${page-1}">‹</button>`;
+  for(let i=1;i<=pages;i++) ph+=`<button class="${i===page?"on":""}" data-p="${i}">${i}</button>`;
+  ph+=`<button ${page===pages?"disabled":""} data-p="${page+1}">›</button>`;
+  $("#pager").innerHTML=ph;
+  document.querySelectorAll("#pager button").forEach(b=>b.onclick=()=>{page=+b.dataset.p;render();$("#list").scrollIntoView({behavior:"smooth",block:"start"})});
+  document.querySelectorAll(".item").forEach(el=>{el.onclick=()=>openDetail(el.dataset.id);el.onkeydown=e=>{if(e.key==="Enter")openDetail(el.dataset.id)}});
+}
+function openDetail(id){
+  const f=FACILITIES.find(x=>x.id===id)||FACILITIES[0];
+  $("#dName").textContent=f.name; $("#dCrumb").textContent=f.name;
+  $("#dAct").textContent=TYPE[f.type]; $("#dGov").textContent="محافظة "+f.gov; $("#dId").textContent="رقم السجل: "+f.id;
+  $("#kGov").textContent=f.gov; $("#kArea").textContent=f.area; $("#kLic").textContent=f.licNo;
+  $("#dBadges").innerHTML=badges(f);
+  const lt={ok:`المنشأة مرخّصة لمزاولة النشاط. سارية حتى ${fmt(f.licExp)}.`,err:`انتهت صلاحية ترخيص المنشأة في ${fmt(f.licExp)} وفق آخر تحقق.`,gray:"لم تؤكد الجهة المختصة حالة الترخيص بعد."};
+  $("#sLic").innerHTML=`<span class="b ${LIC[f.lic][0]}">${LIC[f.lic][1]}</span><p>${lt[f.lic]}</p>`;
+  $("#sData").innerHTML=f.data==="ok"?`<span class="b ok">مؤكدة</span><p>أكدت الجهة المختصة البيانات المعروضة في تاريخ آخر تحقق.</p>`:`<span class="b gray">قيد التحقق</span><p>بعض البيانات لم تؤكدها الجهة المختصة بعد، وتُعرض بهذه الصفة.</p>`;
+  $("#dProducts").innerHTML=prodOf(f.id).map(p=>`<tr><td><b>${p.name}</b>${p.cert!=="—"?`<small>شهادة: ${p.cert}</small>`:""}</td><td><span class="b ${PST[p.status][0]}">${PST[p.status][1]}</span></td><td>${p.scope}</td><td>${fmt(p.exp)}</td></tr>`).join("");
+  const ds=daysSince(f.verified), stale=ds>90;
+  $("#dVerify").className="verify"+(stale?" stale":"");
+  $("#dVerify").innerHTML=`<b>آخر تحقق: ${fmt(f.verified)}</b>مصدر الحالة: ${OWNERS[f.gov]}<br>${stale?`⚠ مضى ${ds} يومًا على آخر تحقق — البيانات بحاجة إلى تحديث`:`قبل ${ds} يومًا`}`;
+  $("#dLog").innerHTML=LOG.filter(l=>l.fid===f.id).reverse().map(l=>`<li><b>${l.action}</b><br>${fmt(l.date)} · ${l.by}<br>النتيجة: ${l.result}</li>`).join("");
+  $("#formFac").value=f.id;
+  show("detail");
+}
+
+/* ---------- DB view ---------- */
+const TABLES={
+ facilities:{title:"المنشآت",rows:FACILITIES,note:"جدول المنشآت الرئيسي: سجل واحد لكل مصنع أو كسارة، والجهة المالكة للبيانات حسب المحافظة.",
+   cols:[["id","رقم السجل"],["name","اسم المنشأة"],["type","النشاط",v=>TYPE[v]],["gov","المحافظة"],["area","الموقع"],["licNo","رقم الرخصة"],["lic","حالة الترخيص",v=>`<span class="b ${LIC[v][0]}">${LIC[v][1]}</span>`],["licExp","انتهاء الترخيص"],["verified","آخر تحقق"],["data","حالة البيانات",v=>v==="ok"?`<span class="b ok">مؤكدة</span>`:`<span class="b gray">قيد التحقق</span>`],["gov","الجهة المالكة للبيانات",v=>OWNERS[v]]]},
+ products:{title:"المنتجات والاعتماد الفني",rows:PRODUCTS,note:"منتج واحد لكل سطر، مع حالة اعتماده الفني ونطاقه ورقم الشهادة وسريانها.",
+   cols:[["pid","رقم المنتج"],["fid","رقم المنشأة"],["fid","المنشأة",v=>FACILITIES.find(f=>f.id===v).name],["name","المنتج"],["status","الاعتماد الفني",v=>`<span class="b ${PST[v][0]}">${PST[v][1]}</span>`],["scope","نطاق الاعتماد"],["cert","رقم الشهادة"],["exp","سريان حتى"]]},
+ log:{title:"سجل التحقق",rows:LOG,note:"كل إجراء تحقق يُسجَّل بتاريخه والجهة المنفذة ونتيجته؛ منه يُحسب مؤشر حداثة البيانات.",
+   cols:[["id","الرقم"],["fid","رقم المنشأة"],["date","التاريخ"],["action","الإجراء"],["by","المنفذ"],["result","النتيجة"]]},
+ requests:{title:"طلبات التصحيح",rows:REQUESTS,note:"طلبات الاستفسار والتصحيح الواردة من خدمة المستفيدين ومسار إحالتها؛ منها يُحسب مؤشر نسبة الطلبات المعالجة.",
+   cols:[["id","رقم الطلب"],["fid","رقم المنشأة"],["type","النوع"],["field","البيان"],["date","تاريخ الورود"],["status","الحالة",v=>`<span class="b ${v==="معالج"?"ok":v==="جديد"?"info":"warn"}">${v}</span>`],["to","محال إلى"]]},
+};
+const SCHEMA=[
+ ["المنشآت",[["رقم السجل","PK","pk"],["اسم المنشأة","text"],["النشاط","enum"],["المحافظة","enum"],["رقم الرخصة","text"],["حالة الترخيص","enum"],["انتهاء الترخيص","date"],["آخر تحقق","date"],["حالة البيانات","enum"]]],
+ ["المنتجات والاعتماد",[["رقم المنتج","PK","pk"],["رقم المنشأة","FK","fk"],["المنتج","text"],["الاعتماد الفني","enum"],["نطاق الاعتماد","text"],["رقم الشهادة","text"],["سريان حتى","date"]]],
+ ["سجل التحقق",[["الرقم","PK","pk"],["رقم المنشأة","FK","fk"],["التاريخ","date"],["الإجراء","text"],["المنفذ","text"],["النتيجة","enum"]]],
+ ["طلبات التصحيح",[["رقم الطلب","PK","pk"],["رقم المنشأة","FK","fk"],["النوع","enum"],["البيان","enum"],["الحالة","enum"],["محال إلى","text"]]],
+];
+$("#schema").innerHTML=SCHEMA.map(e=>`<div class="ent"><h5>${e[0]}</h5><ul>${e[1].map(c=>`<li class="${c[2]||""}">${c[0]}<em>${c[1]}</em></li>`).join("")}</ul></div>`).join("");
+let curT="facilities";
+function renderDB(){
+  $("#dbtabs").innerHTML=Object.entries(TABLES).map(([k,t])=>`<button data-t="${k}" class="${k===curT?"on":""}">${t.title}<span>(${t.rows.length})</span></button>`).join("");
+  document.querySelectorAll("#dbtabs button").forEach(b=>b.onclick=()=>{curT=b.dataset.t;renderDB()});
+  const t=TABLES[curT]; $("#dbnote").textContent=t.note;
+  $("#dbtable").innerHTML=`<thead><tr>${t.cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${t.cols.map(c=>`<td>${c[2]?c[2](r[c[0]]):r[c[0]]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+
+function show(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  document.querySelectorAll(".review button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="form"){$("#formCard").style.display="";$("#success").style.display="none"}
+  if(v==="mobile"){const u=location.href.split("#")[0];$("#m1").src=u+"#embed-search";$("#m2").src=u+"#embed-detail"}
+  if(v==="db") renderDB();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".review button").forEach(b=>b.onclick=()=>{b.dataset.v==="detail"?openDetail("F-001"):show(b.dataset.v)});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();g.dataset.go==="detail"?openDetail($("#formFac").value):show(g.dataset.go)}});
+["#q","#fGov","#fAct","#fLic","#fTech"].forEach(s=>$(s).addEventListener("input",()=>{page=1;render()}));
+$("#doSearch").onclick=()=>{page=1;render()};
+$("#reset").onclick=()=>{["#q","#fGov","#fAct","#fLic","#fTech"].forEach(s=>$(s).value="");page=1;render()};
+$("#submit").onclick=()=>{$("#formCard").style.display="none";$("#success").style.display="block"};
+render();
+if(location.hash.startsWith("#embed")){ $("#reviewBar").style.display="none"; if(location.hash==="#embed-detail") openDetail("F-001"); if(location.hash==="#embed-db") show("db"); }
+</script>
+</body>
+</html>
