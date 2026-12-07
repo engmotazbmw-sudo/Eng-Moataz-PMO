@@ -542,7 +542,7 @@ body.tour #intBadge,body.tour .askloc{display:none!important}
   if(location.hash.slice(1)){P.remove();return}
   var res;window.__posterWait=new Promise(function(r){res=r});
   var V=document.getElementById('ovVid'),$=function(i){return document.getElementById(i)};
-  try{if(window.__OPEN_VID){var bin=atob(window.__OPEN_VID),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);V.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}else if(window.__OPEN_VID_URL){var base=location.href;try{if(!/^https?:/.test(location.protocol))base=parent.location.href}catch(e){if(window.name.indexOf('c3d|')===0)base=window.name.slice(4)}var vu=new URL(window.__OPEN_VID_URL,base).href;fetch(vu).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){V.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}).catch(function(){V.src=vu})}}catch(e){}
+  try{if(window.__OPEN_VID){var bin=atob(window.__OPEN_VID),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);V.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}else if(window.__OPEN_VID_URL){var base=location.href;try{if(!/^https?:/.test(location.protocol))base=parent.location.href}catch(e){}var vu=new URL(window.__OPEN_VID_URL,base).href;fetch(vu).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){V.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}).catch(function(){V.dispatchEvent(new Event('error'))})}}catch(e){}
   var AD=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
   // beats synced to the camera move of the clip (seconds of video time)
   var TITLE=[.7,4.6];
@@ -578,7 +578,7 @@ body.tour #intBadge,body.tour .askloc{display:none!important}
   addEventListener('keydown',function(e){if(done)return;if(e.key==='Escape')finish();else if(e.key==='m'||e.key==='M'||e.key==='ء')$('ovSnd').click()});
   // opening card for 1.6 s, then the clip
   V.addEventListener('loadeddata',function(){},{once:true});
-  var vReady=new Promise(function(r){if(V.readyState>=3)r();V.addEventListener('canplaythrough',r,{once:true});V.addEventListener('canplay',function(){setTimeout(r,400)},{once:true})});(window.__rptWait||Promise.resolve()).then(function(){return Promise.all([vReady,new Promise(function(r){setTimeout(r,Math.max(1200,(window.__OPEN_PH||[]).length*2600)-300)})])}).then(function(){if(!done){start();setTimeout(function(){if(!done&&loaded)finish()},30000)}});setTimeout(function(){if(!done&&V.readyState<3){ended=true;loaded=true;finish()}},25000);requestAnimationFrame(tick);
+  var vReady=new Promise(function(r){if(V.readyState>=3)r();V.addEventListener('canplaythrough',r,{once:true});V.addEventListener('canplay',function(){setTimeout(r,400)},{once:true})});(window.__rptWait||Promise.resolve()).then(function(){return Promise.all([vReady,new Promise(function(r){setTimeout(r,Math.max(1200,(window.__OPEN_PH||[]).length*2600)-300)})])}).then(function(){if(!done){start();setTimeout(function(){if(!done&&loaded)finish()},30000)}});requestAnimationFrame(tick);
   // safety: never trap the viewer
   
 })();
@@ -4371,7 +4371,7 @@ try{(function(){
     [36.4,'حيّاك الله، واستمتع بالجولة!']];
 
   /* ---------- avatar: Saudi PMO guide (thobe, shemagh, agal, lanyard) with a photo face and lip-sync ---------- */
-  const G=new THREE.Group();G.name='pimo';G.position.set(POS.x,Y,POS.z);scene.add(G);
+  const G=new THREE.Group();G.name='pimo';G.position.set(POS.x,Y,POS.z);/* v15: PIMO 3D model removed from the scene */
   const body=new THREE.Group();G.add(body);
   /* v59 · PIMO and the visitors (women, children) from the supplied 3D models */
   window.__pimoU=window.__pimoU||{jaw:{value:0},nod:{value:0},turn:{value:0}};
@@ -8029,7 +8029,7 @@ try{(function(){
 
 } )();
 }
-    const URLS=['pimo_v4.glb','https://d2ol7oe51mr4n9.cloudfront.net/user_3KM9NLRGvyvuvBNocBaSfFXxrMn/8cec4fe9-f833-47ef-aa9b-b81aeb5a4224.glb'];
+    const URLS=[];
     let buf=null;for(const u of URLS){try{const r=await fetch(u);if(r.ok){const b=await r.arrayBuffer();if(b.byteLength>1e5&&new DataView(b).getUint32(0,true)===0x46546C67){buf=b;break}}}catch(e){}}
     if(!buf)return;
     const gl=await new Promise((res,rej)=>new THREE.GLTFLoader().parse(buf,'',res,rej));
@@ -8560,7 +8560,7 @@ function famMat(d,onload){const m=new THREE.MeshStandardMaterial({roughness:.85,
     if(!document.body.classList.contains('pro-walk')&&!document.body.classList.contains('pro-cine')){
       try{controls.minDistance=1.2}catch(e){}
       const d=new THREE.Vector3(POS.x,0,POS.z).normalize();
-      try{flyTo(new THREE.Vector3(POS.x+d.x*m(2.9),Y+m(1.62),POS.z+d.z*m(2.9)),new THREE.Vector3(POS.x-d.x*m(.3),Y+m(1.32),POS.z-d.z*m(.3)),2400)}catch(e){}
+      
     }
     if(EMB){try{parent.postMessage({ovAudio:1,a:'pimo'},'*')}catch(e){}return}
     if(!au){au=new Audio(SRC);au.preload='auto';au.addEventListener('ended',()=>stop(true));au.addEventListener('loadedmetadata',()=>{if(au.duration)dur=au.duration})}
